@@ -1,0 +1,37 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "npm install": true,
+        "make": true,
+        "setopt": true,
+        "true": true,
+        "/^cd /Users/roberto/projects/event_trader && node --input-type=module <<'EOF'\nimport \\{ execFileSync \\} from 'node:child_process';\nconst datasets = \\['data/backtest-real-3m\\.csv','data/backtest-6m\\.csv','data/backtest-real-1y-ohlcv\\.csv','data/backtest-real-2y-ohlcv\\.csv','data/backtest-real-3y-ohlcv\\.csv'\\];\nconst tokens = \\['SOLUSDT','BTCUSDT','BONKUSDT'\\];\nconst rows = \\[\\];\nfor \\(const dataset of datasets\\) \\{\n  for \\(const token of tokens\\) \\{\n    const out = execFileSync\\('npm', \\['run', 'dev:backtest', '--', dataset, '5', '3', '10000', token\\], \\{ encoding: 'utf8', stdio: \\['ignore', 'pipe', 'pipe'\\] \\}\\);\n    const jsonStart = out\\.indexOf\\('\\{'\\);\n    const report = JSON\\.parse\\(out\\.slice\\(jsonStart\\)\\);\n    rows\\.push\\(\\{\n      dataset,\n      token,\n      netPnlUsd: report\\.netPnlUsd,\n      netReturnPct: report\\.netReturnPct,\n      winRatePct: report\\.winRatePct,\n      closedTrades: report\\.closedTrades,\n      maxDrawdownPct: report\\.maxDrawdownPct,\n      profitFactor: report\\.profitFactor,\n      avgPnlUsd: report\\.avgPnlUsd\n    \\}\\);\n  \\}\n\\}\nconsole\\.log\\(JSON\\.stringify\\(rows, null, 2\\)\\);\nEOF$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node /tmp/btc_promoted_matrix\\.mjs 2>&1$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node /tmp/crossvalidate_6m_winner\\.mjs$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^cd /Users/roberto/projects/event_trader && python3 -c \"\nimport csv\nfrom datetime import datetime\n\n# Analizar frecuencia del dataset 1y\nwith open\\('data/backtest-real-1y-ohlcv\\.csv'\\) as f:\n    rows = list\\(csv\\.DictReader\\(f\\)\\)\n\nbtc = \\[r for r in rows if r\\['token'\\] == 'BTCUSDT'\\]\nt0 = datetime\\.fromisoformat\\(btc\\[0\\]\\['timestamp'\\]\\.replace\\('Z','\\+00:00'\\)\\)\nt1 = datetime\\.fromisoformat\\(btc\\[1\\]\\['timestamp'\\]\\.replace\\('Z','\\+00:00'\\)\\)\nt_last = datetime\\.fromisoformat\\(btc\\[-1\\]\\['timestamp'\\]\\.replace\\('Z','\\+00:00'\\)\\)\ndelta = \\(t1 - t0\\)\\.seconds / 60\ntotal_days = \\(t_last - t0\\)\\.days\nticks_per_day = 24 \\* 60 / delta\n\nprint\\(f'Frecuencia: \\{delta:\\.0f\\} minutos por tick'\\)\nprint\\(f'Ticks/día: \\{ticks_per_day:\\.0f\\}'\\)\nprint\\(f'BTC total ticks: \\{len\\(btc\\)\\}'\\)\nprint\\(f'Total días: \\{total_days\\}'\\)\nprint\\(f'Primer tick: \\{btc\\[0\\]\\[\\\\\"timestamp\\\\\"\\]\\}'\\)\nprint\\(f'Último tick: \\{btc\\[-1\\]\\[\\\\\"timestamp\\\\\"\\]\\}'\\)\nprint\\(\\)\n\n# Calcular PnL por período\nprices = \\[float\\(r\\['price'\\]\\) for r in btc\\]\np_start = prices\\[0\\]\np_end = prices\\[-1\\]\nprint\\(f'BTC precio inicio: \\{p_start:\\.2f\\}'\\)\nprint\\(f'BTC precio fin: \\{p_end:\\.2f\\}'\\)\nprint\\(f'BTC return total: \\{\\(p_end/p_start-1\\)\\*100:\\.1f\\}%'\\)\nprint\\(f'BTC return diario equiv: \\{\\(\\(p_end/p_start\\)\\*\\*\\(1/total_days\\)-1\\)\\*100:\\.4f\\}%'\\)\nprint\\(f'BTC return mensual equiv: \\{\\(\\(p_end/p_start\\)\\*\\*\\(30/total_days\\)-1\\)\\*100:\\.2f\\}%'\\)\n\"\n$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node /tmp/analyze_data\\.mjs 2>&1$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node /tmp/analyze_data\\.mjs$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "npx tsx": true,
+        "/^node /tmp/macro_wf\\.mjs 2>&1$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

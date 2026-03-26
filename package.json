@@ -1,0 +1,46 @@
+{
+  "name": "event-trader",
+  "version": "0.1.0",
+  "description": "Event-driven crypto trading microservice architecture with Redis state store",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start:price-service": "node dist/workers/price-service.js",
+    "start:trading-worker": "node dist/workers/trading-worker.js",
+    "start:alert-worker": "node dist/workers/alert-worker.js",
+    "start:analytics-worker": "node dist/workers/analytics-worker.js",
+    "start:simulator": "node dist/scripts/simulator.js",
+    "start:backtest": "node dist/scripts/backtest.js",
+    "dev:price-service": "tsx src/workers/price-service.ts",
+    "dev:trading-worker": "tsx src/workers/trading-worker.ts",
+    "dev:alert-worker": "tsx src/workers/alert-worker.ts",
+    "dev:analytics-worker": "tsx src/workers/analytics-worker.ts",
+    "dev:simulator": "tsx src/scripts/simulator.ts",
+    "dev:test-publish": "tsx src/scripts/test-publish.ts",
+    "dev:generate-6m": "tsx src/scripts/generate-6m-data.ts",
+    "dev:backtest": "tsx src/scripts/backtest.ts",
+    "dev:fetch-real": "tsx src/scripts/fetch-real-data.ts",
+    "dev:backtest-profiles": "tsx src/scripts/backtest-profiles.ts",
+    "dev:optimize-sol": "tsx src/scripts/optimize-sol.ts",
+    "dev:optimize-btc": "tsx src/scripts/optimize-btc.ts",
+    "dev:test-ai-advisor": "tsx src/scripts/test-ai-advisor.ts",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "redis": "^5.8.2",
+    "uuid": "^11.1.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3"
+  }
+}

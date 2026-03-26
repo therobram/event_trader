@@ -1,0 +1,73 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: event-trader-redis
+    ports:
+      - "6379:6379"
+
+  simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: event-trader-simulator
+    env_file:
+      - .env
+    command: ["node", "dist/scripts/simulator.js"]
+    depends_on:
+      - redis
+    ports:
+      - "8081:8081"
+
+  price-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: event-trader-price-service
+    env_file:
+      - .env
+    environment:
+      PRICE_WS_URL: ws://simulator:8081/prices
+      REDIS_URL: redis://redis:6379
+    command: ["node", "dist/workers/price-service.js"]
+    depends_on:
+      - redis
+      - simulator
+
+  trading-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: event-trader-trading-worker
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379
+    command: ["node", "dist/workers/trading-worker.js"]
+    depends_on:
+      - redis
+
+  alert-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: event-trader-alert-worker
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379
+    command: ["node", "dist/workers/alert-worker.js"]
+    depends_on:
+      - redis
+
+  analytics-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: event-trader-analytics-worker
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379
+    command: ["node", "dist/workers/analytics-worker.js"]
+    depends_on:
+      - redis
